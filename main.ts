@@ -66,6 +66,9 @@ function reverseLines(data: Buffer): Buffer {
   return answer;
 }
 
+// Two run modes share reverseLines above: argument mode writes the answer
+// to stdout for the named file, while grader mode (no argument) reads the
+// single .in file and writes the matching .out file, as described at the top.
 const argumentPath = process.argv[2];
 if (argumentPath !== undefined) {
   const answer = reverseLines(readFileSync(argumentPath));
